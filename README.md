@@ -30,3 +30,7 @@ Captured in the live demo. The screenshots show a quote, the Devnet request and 
 ![Live SOL/MXN quote](screens/01-live-quote.jpg)
 ![Solana Devnet request](screens/02-devnet-request.jpg)
 ![Receipt still unverified](screens/03-receipt-pending.jpg)
+
+## Short explainer video
+
+[Watch the 69-second slide explainer](media/ajolopeso-solana-quote-lab-explainer-slides.mp4). It introduces the quote, Devnet request, and pending receipt flow. It is a slide-based overview, not a continuous recording of the app, and it does not show a successful payment. The live demo remains available at the link above.
