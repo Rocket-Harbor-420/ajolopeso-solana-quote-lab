@@ -2,7 +2,7 @@
 
 Created by [José Roberto de la Vega Arvizu](https://presencia-online-jr-google.sunsetgull22.chatgpt.site/autor/jose-roberto-de-la-vega-arvizu/).
 
-This demo shows how a merchant can convert a Mexican-peso order into a current SOL estimate, create a payment request, and compare it with the public transaction record.
+This demo shows how a merchant can convert a peso order into an estimated SOL amount, create a payment request and compare it with the public transaction record.
 
 [Open the live demo](https://ajolopeso-proyecto.sunsetgull22.chatgpt.site/solana-quote-lab.html) · [Watch the app walkthrough on X](https://x.com/GodHarborx/status/2131867296427635186)
 
@@ -10,11 +10,11 @@ This demo shows how a merchant can convert a Mexican-peso order into a current S
 
 It uses Solana Devnet, a public practice network, and test SOL with no monetary value. It does not accept real payments or serve as a live checkout.
 
-1. Enter a sample order in MXN and a test recipient's public address.
-2. Load a quote and create a Solana Pay request. The page displays the amount and a fresh request reference; it does not sign or send a transaction.
+1. Enter a sample order in MXN and a test recipient’s public address.
+2. Load a quote and create a Solana Pay request. The page displays the estimated amount and a new request reference; it does not sign or send a transaction.
 3. Check the public transaction record. The request stays unverified until Devnet shows a completed transfer to the expected recipient for at least the expected amount.
 
-Related: [Ajolopeso payment tools](https://ajolopeso-proyecto.sunsetgull22.chatgpt.site/) · [Project roadmap](https://ajolopeso-proyecto.sunsetgull22.chatgpt.site/ruta.html) · [Current product status](https://ajolopeso-proyecto.sunsetgull22.chatgpt.site/docs/technical-readiness-2026-12-13-es.html).
+Related: [Ajolopeso payment tools](https://ajolopeso-proyecto.sunsetgull22.chatgpt.site/) · [Project roadmap](https://ajolopeso-proyecto.sunsetgull22.chatgpt.site/ruta.html) · [Current product status](https://ajolopeso-proyecto.sunsetgull22.chatgpt.site/docs/technical-readiness-2026-12-13-es.html) · [Support Ajolopeso’s development](https://ajolopeso-proyecto.sunsetgull22.chatgpt.site/en.html#apoyo).
 
 ## Run locally
 
@@ -26,7 +26,7 @@ The demo gets the current SOL/MXN price and its reported update time from CoinGe
 
 ## How the receipt check works
 
-Each request includes a fresh reference in a Solana Pay link for Devnet. The demo searches confirmed Devnet transactions for that reference, checks the recipient’s public address and SOL balance change, and reports a match only when the recipient received at least the quoted amount. In everyday terms, it compares the order with the public payment record. This example does not establish that a production payment flow is ready.
+Each request includes a new reference in a Solana Pay link for Devnet. The demo searches confirmed Devnet transactions for that reference, checks the recipient’s public address and SOL balance change, and reports a match only when the recipient received at least the quoted amount. In everyday terms, it compares the order with the public payment record. This example does not establish that a production payment flow is ready.
 
 ## Terms in plain language
 
@@ -43,7 +43,7 @@ Ajolopeso is a decentralized project. Once a production contract is deployed, an
 
 ## Screenshots
 
-The screenshots show a live quote, a Devnet request, and a receipt lookup.
+The screenshots show a live quote, a Devnet request and a receipt lookup.
 
 ![Live SOL/MXN quote](screens/01-live-quote.jpg)
 ![Solana Devnet request](screens/02-devnet-request.jpg)
