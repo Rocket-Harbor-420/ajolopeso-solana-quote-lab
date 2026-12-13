@@ -14,7 +14,7 @@ It uses Solana Devnet, a public practice network, and test SOL with no monetary 
 2. Load a quote and create a Solana Pay request. The page displays the estimated amount and a new request reference; it does not sign or send a transaction.
 3. Check the public transaction record. The request stays unverified until Devnet shows a completed transfer to the expected recipient for at least the expected amount.
 
-Related: [Ajolopeso payment tools](https://ajolopeso-proyecto.sunsetgull22.chatgpt.site/) · [Project roadmap](https://ajolopeso-proyecto.sunsetgull22.chatgpt.site/ruta.html) · [Current product status](https://ajolopeso-proyecto.sunsetgull22.chatgpt.site/docs/technical-readiness-2026-12-13-es.html) · [Support Ajolopeso’s development](https://ajolopeso-proyecto.sunsetgull22.chatgpt.site/en.html#apoyo).
+Explore more: [Ajolopeso payment tools](https://ajolopeso-proyecto.sunsetgull22.chatgpt.site/) · [Merchant payment review service](https://ajolopeso-proyecto.sunsetgull22.chatgpt.site/piloto.html) · [Current launch roadmap](https://ajolopeso-proyecto.sunsetgull22.chatgpt.site/ruta.html) · [Current product status](https://ajolopeso-proyecto.sunsetgull22.chatgpt.site/docs/technical-readiness-2026-12-13-es.html) · [Support Ajolopeso’s development](https://ajolopeso-proyecto.sunsetgull22.chatgpt.site/en.html#apoyo).
 
 ## Run locally
 
