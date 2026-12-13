@@ -1,8 +1,12 @@
 # Ajolopeso Solana Quote Lab
 
+Created by [José Roberto de la Vega Arvizu](https://presencia-online-jr-google.sunsetgull22.chatgpt.site/autor/jose-roberto-de-la-vega-arvizu/).
+
 Ajolopeso Solana Quote Lab lets Mexican merchants price a sample order in pesos, request an equivalent amount in SOL on Devnet, and look for the associated receipt. Devnet assets have no monetary value. This is not a production checkout.
 
 [Live demo](https://ajolopeso-proyecto.sunsetgull22.chatgpt.site/solana-quote-lab.html)
+
+Related: [Ajolopeso payment tools](https://ajolopeso-proyecto.sunsetgull22.chatgpt.site/) · [Project roadmap](https://ajolopeso-proyecto.sunsetgull22.chatgpt.site/ruta.html).
 
 ## Run locally
 
