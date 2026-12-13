@@ -2,17 +2,17 @@
 
 Created by [José Roberto de la Vega Arvizu](https://presencia-online-jr-google.sunsetgull22.chatgpt.site/autor/jose-roberto-de-la-vega-arvizu/).
 
-This demo helps a merchant turn an order in Mexican pesos into a live SOL estimate, create a Solana Pay request, and check whether a public transaction record matches that request.
+This demo shows how a merchant can convert a Mexican-peso order into a current SOL estimate, create a payment request, and compare it with the public transaction record.
 
 [Open the live demo](https://ajolopeso-proyecto.sunsetgull22.chatgpt.site/solana-quote-lab.html) · [Watch the app walkthrough on X](https://x.com/GodHarborx/status/2131867296427635186)
 
 ## What the demo does
 
-It uses Solana Devnet, a public practice network, and test SOL with no monetary value. It does not accept real payments or operate as a production checkout.
+It uses Solana Devnet, a public practice network, and test SOL with no monetary value. It does not accept real payments or serve as a live checkout.
 
 1. Enter a sample order in MXN and a test recipient's public address.
 2. Load a quote and create a Solana Pay request. The page displays the amount and a fresh request reference; it does not sign or send a transaction.
-3. Check the network record. The request stays unverified until the network shows a finalized transfer with the expected recipient and amount.
+3. Check the public transaction record. The request stays unverified until Devnet shows a completed transfer to the expected recipient for at least the expected amount.
 
 Related: [Ajolopeso payment tools](https://ajolopeso-proyecto.sunsetgull22.chatgpt.site/) · [Project roadmap](https://ajolopeso-proyecto.sunsetgull22.chatgpt.site/ruta.html).
 
@@ -22,15 +22,15 @@ Serve this directory from localhost (for example, run `python -m http.server 800
 
 ## How the quote works
 
-CoinGecko's simple price endpoint provides the current SOL/MXN price and its reported update time. The page divides the MXN order amount by that price and rounds the SOL estimate to six decimal places. It credits CoinGecko and does not invent a quote when the request fails.
+The demo gets the current SOL/MXN price and its reported update time from CoinGecko. It divides the order total in pesos by that price and rounds the SOL estimate to six decimal places. If the price request fails, it shows an error instead of inventing a quote.
 
 ## How the receipt check works
 
-Each request contains a new reference in a Solana Pay URI on Devnet. The demo looks for finalized Devnet transactions with that reference, checks the recipient's public address and the increase in the recipient's SOL balance, and reports a match only when the amount received covers the quote. This demonstrates how a merchant could compare an order with a public network record; it is not a guarantee for production payments.
+Each request includes a fresh reference in a Solana Pay link for Devnet. The demo searches confirmed Devnet transactions for that reference, checks the recipient’s public address and SOL balance change, and reports a match only when the recipient received at least the quoted amount. In everyday terms, it compares the order with the public payment record. This example does not establish that a production payment flow is ready.
 
 ## Project context
 
-This separate Devnet demo was built during the hackathon. It adds SOL/MXN pricing, request references and receipt lookup; the existing Ajolopeso EVM work is not part of the feature.
+This separate Devnet demo was built during the hackathon. It adds a live SOL/MXN estimate, a unique payment reference and a public-record lookup. It is a separate feature from Ajolopeso’s Ethereum-compatible (EVM) payment work.
 
 Ajolopeso is a decentralized project. Once a production contract is deployed, anyone can inspect its published code and public transactions. That visibility supports open community review; it does not guarantee price, security or results. See the [main project repository](https://github.com/Rocket-Harbor-420/Ajolopeso) for current product and launch information.
 
