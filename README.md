@@ -2,39 +2,46 @@
 
 Created by [José Roberto de la Vega Arvizu](https://presencia-online-jr-google.sunsetgull22.chatgpt.site/autor/jose-roberto-de-la-vega-arvizu/).
 
-Ajolopeso Solana Quote Lab lets Mexican merchants price a sample order in pesos, request an equivalent amount in SOL on Devnet, and look for the associated receipt. Devnet assets have no monetary value. This is not a production checkout.
+This demo helps a merchant turn an order in Mexican pesos into a live SOL estimate, create a Solana Pay request, and check whether a public transaction record matches that request.
 
-[Live demo](https://ajolopeso-proyecto.sunsetgull22.chatgpt.site/solana-quote-lab.html)
+[Open the live demo](https://ajolopeso-proyecto.sunsetgull22.chatgpt.site/solana-quote-lab.html) · [Watch the app walkthrough on X](https://x.com/GodHarborx/status/2131867296427635186)
+
+## What the demo does
+
+It uses Solana Devnet, a public practice network, and test SOL with no monetary value. It does not accept real payments or operate as a production checkout.
+
+1. Enter a sample order in MXN and a test recipient's public address.
+2. Load a quote and create a Solana Pay request. The page displays the amount and a fresh request reference; it does not sign or send a transaction.
+3. Check the network record. The request stays unverified until the network shows a finalized transfer with the expected recipient and amount.
 
 Related: [Ajolopeso payment tools](https://ajolopeso-proyecto.sunsetgull22.chatgpt.site/) · [Project roadmap](https://ajolopeso-proyecto.sunsetgull22.chatgpt.site/ruta.html).
 
 ## Run locally
 
-Serve this directory from localhost (for example, run "python -m http.server 8000" and open http://localhost:8000/solana-quote-lab.html). Use a current browser and allow HTTPS requests to CoinGecko and Solana Devnet. No API key or environment variables are needed for the checked-in demo. The empty .env.example records that setup.
+Serve this directory from localhost (for example, run `python -m http.server 8000` and open http://localhost:8000/solana-quote-lab.html). Use a current browser and allow HTTPS requests to CoinGecko and Solana Devnet. The checked-in demo does not need an API key or environment variables; `.env.example` records this setup.
 
-1. Set a sample order in MXN and provide a test recipient's public address.
-2. Load a quote and build the Solana Pay request. The demo displays an amount and creates a fresh request reference; it does not sign or send a transaction.
-3. Check the receipt. A reference with no finalized match must remain unverified. Quotes and the request can be demonstrated without connecting a wallet.
+## How the quote works
 
-## How CoinGecko is used
+CoinGecko's simple price endpoint provides the current SOL/MXN price and its reported update time. The page divides the MXN order amount by that price and rounds the SOL estimate to six decimal places. It credits CoinGecko and does not invent a quote when the request fails.
 
-CoinGecko's simple price endpoint provides the current SOL/MXN price and its reported update time. The quote is the MXN order amount divided by that market price, rounded to six decimal places. The UI credits CoinGecko. When the price request fails, the demo does not substitute an invented quote.
+## How the receipt check works
 
-## How Solana is used
+Each request contains a new reference in a Solana Pay URI on Devnet. The demo looks for finalized Devnet transactions with that reference, checks the recipient's public address and the increase in the recipient's SOL balance, and reports a match only when the amount received covers the quote. This demonstrates how a merchant could compare an order with a public network record; it is not a guarantee for production payments.
 
-Each request uses a new reference included in a Solana Pay URI on Devnet. The demo queries Solana Devnet for finalized transactions containing the reference, checks for the recipient's public address and the increase in that account's SOL balance, and shows a match only when the received amount covers the quote. The checks illustrate a demo; they are not a production payment guarantee.
+## Project context
 
-## What was built from 1 December
+This separate Devnet demo was built during the hackathon. It adds SOL/MXN pricing, request references and receipt lookup; the existing Ajolopeso EVM work is not part of the feature.
 
-The pre-existing Ajolopeso EVM work is not part of the entry. This separate Devnet page was added on 4 December 2026 (source commit fcf657c), including SOL/MXN pricing, request references and receipt lookup. The rest of the Ajolopeso site is not needed to run the page.
+Ajolopeso is a decentralized project. Once a production contract is deployed, anyone can inspect its published code and public transactions. That visibility supports open community review; it does not guarantee price, security or results. See the [main project repository](https://github.com/Rocket-Harbor-420/Ajolopeso) for current product and launch information.
+
 ## Screenshots
 
-Captured in the live demo. The screenshots show a quote, the Devnet request and the receipt lookup with no finalized payment. No funds were sent.
+The screenshots show a live quote, a Devnet request, and a receipt lookup.
 
 ![Live SOL/MXN quote](screens/01-live-quote.jpg)
 ![Solana Devnet request](screens/02-devnet-request.jpg)
-![Receipt still unverified](screens/03-receipt-pending.jpg)
+![Receipt lookup](screens/03-receipt-pending.jpg)
 
-## Short explainer video
+## Short explainer
 
-[Watch the 69-second slide explainer](media/ajolopeso-solana-quote-lab-explainer-slides.mp4). It introduces the quote, Devnet request, and pending receipt flow. It is a slide-based overview, not a continuous recording of the app, and it does not show a successful payment. The live demo remains available at the link above.
+[Watch the 69-second slide overview](media/ajolopeso-solana-quote-lab-explainer-slides.mp4). For the live application flow, use the walkthrough linked at the top of this README.
