@@ -14,7 +14,7 @@ It uses Solana Devnet, a public practice network, and test SOL with no monetary 
 2. Load a quote and create a Solana Pay request. The page displays the amount and a fresh request reference; it does not sign or send a transaction.
 3. Check the public transaction record. The request stays unverified until Devnet shows a completed transfer to the expected recipient for at least the expected amount.
 
-Related: [Ajolopeso payment tools](https://ajolopeso-proyecto.sunsetgull22.chatgpt.site/) · [Project roadmap](https://ajolopeso-proyecto.sunsetgull22.chatgpt.site/ruta.html).
+Related: [Ajolopeso payment tools](https://ajolopeso-proyecto.sunsetgull22.chatgpt.site/) · [Project roadmap](https://ajolopeso-proyecto.sunsetgull22.chatgpt.site/ruta.html) · [Current product status](https://ajolopeso-proyecto.sunsetgull22.chatgpt.site/docs/technical-readiness-2026-12-13-es.html).
 
 ## Run locally
 
@@ -27,6 +27,13 @@ The demo gets the current SOL/MXN price and its reported update time from CoinGe
 ## How the receipt check works
 
 Each request includes a fresh reference in a Solana Pay link for Devnet. The demo searches confirmed Devnet transactions for that reference, checks the recipient’s public address and SOL balance change, and reports a match only when the recipient received at least the quoted amount. In everyday terms, it compares the order with the public payment record. This example does not establish that a production payment flow is ready.
+
+## Terms in plain language
+
+- **SOL/MXN quote:** an estimate of how much SOL matches a peso amount, based on the displayed market price.
+- **Devnet:** Solana’s public practice network; its test SOL has no monetary value.
+- **Payment request:** the details a customer can open in a wallet to prepare a transfer.
+- **Payment receipt:** the public network record that can be compared with the order.
 
 ## Project context
 
