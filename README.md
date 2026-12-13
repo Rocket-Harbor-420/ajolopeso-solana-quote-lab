@@ -30,9 +30,9 @@ Each request includes a fresh reference in a Solana Pay link for Devnet. The dem
 
 ## Project context
 
-This separate Devnet demo was built during the hackathon. It adds a live SOL/MXN estimate, a unique payment reference and a public-record lookup. It is a separate feature from Ajolopeso’s Ethereum-compatible (EVM) payment work.
+This separate Devnet demo was built during the hackathon. It adds a current SOL/MXN estimate, a unique payment reference and a public-record lookup. It explores a Solana flow alongside Ajolopeso’s Ethereum-compatible (EVM) payment work.
 
-Ajolopeso is a decentralized project. Once a production contract is deployed, anyone can inspect its published code and public transactions. That visibility supports open community review; it does not guarantee price, security or results. See the [main project repository](https://github.com/Rocket-Harbor-420/Ajolopeso) for current product and launch information.
+Ajolopeso is a decentralized project. Once a production contract is deployed, anyone can inspect its published code and public transactions, follow activity and share feedback with the community. This Devnet demo is a separate practice project; see the [main project repository](https://github.com/Rocket-Harbor-420/Ajolopeso) for current product and launch information.
 
 ## Screenshots
 
