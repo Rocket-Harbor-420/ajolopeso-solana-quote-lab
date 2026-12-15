@@ -4,6 +4,8 @@ Created by [José Roberto de la Vega Arvizu](https://presencia-online-jr-google.
 
 This demo shows how a merchant can convert a peso order into an estimated SOL amount, create a payment request and compare it with the public transaction record.
 
+For the separate AJOP token project, see the [public launch guide](https://ajolopeso-proyecto.sunsetgull22.chatgpt.site/ajop-launch.html) and [contract source](https://github.com/Rocket-Harbor-420/Ajolopeso). AJOP's proposed Base launch is independent of this Solana Devnet demo.
+
 [Open the live demo](https://ajolopeso-proyecto.sunsetgull22.chatgpt.site/solana-quote-lab.html) · [Watch the app walkthrough on X](https://x.com/GodHarborx/status/2131867296427635186)
 
 ## What the demo does
