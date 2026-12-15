@@ -20,11 +20,11 @@ Explore more: [Ajolopeso payment tools](https://ajolopeso-proyecto.sunsetgull22.
 
 Serve this directory from localhost (for example, run `python -m http.server 8000` and open http://localhost:8000/solana-quote-lab.html). Use a current browser and allow HTTPS requests to CoinGecko and Solana Devnet. The checked-in demo does not need an API key or environment variables; `.env.example` records this setup.
 
-## How the quote works
+## How CoinGecko API is used
 
-The demo gets the current SOL/MXN price and its reported update time from CoinGecko. It divides the order total in pesos by that price and rounds the SOL estimate to six decimal places. If the price request fails, it shows an error instead of inventing a quote.
+The demo calls CoinGecko's public /simple/price endpoint to get the current SOL/MXN price and its reported update time from CoinGecko. It divides the order total in pesos by that price and rounds the SOL estimate to six decimal places. If the price request fails, it shows an error instead of inventing a quote.
 
-## How the receipt check works
+## How Solana is used
 
 Each request includes a new reference in a Solana Pay link for Devnet. The demo searches confirmed Devnet transactions for that reference, checks the recipient’s public address and SOL balance change, and reports a match only when the recipient received at least the quoted amount. In everyday terms, it compares the order with the public payment record. This example does not establish that a production payment flow is ready.
 
@@ -37,7 +37,7 @@ Each request includes a new reference in a Solana Pay link for Devnet. The demo 
 
 ## Project context
 
-This separate Devnet demo was built during the hackathon. It adds a current SOL/MXN estimate, a unique payment reference and a public-record lookup. It explores a Solana flow alongside Ajolopeso’s Ethereum-compatible (EVM) payment work.
+This separate Devnet demo was first published in this repository on 10 December 2026 UTC, during the hackathon. It adds a current SOL/MXN estimate, a unique payment reference and a public-record lookup. It explores a Solana flow alongside Ajolopeso’s Ethereum-compatible (EVM) payment work.
 
 Ajolopeso is a decentralized project. Once a production contract is deployed, anyone can inspect its published code and public transactions, follow activity and share feedback with the community. This Devnet demo is a separate practice project; see the [main project repository](https://github.com/Rocket-Harbor-420/Ajolopeso) for current product and launch information.
 
