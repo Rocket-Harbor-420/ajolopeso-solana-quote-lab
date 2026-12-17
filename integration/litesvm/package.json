@@ -1,0 +1,10 @@
+{
+  "name": "ajolopeso-litesvm-integration",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@solana/kit": "8.6.0",
+    "@solana-program/system": "0.14.0",
+    "litesvm": "1.6.4"
+  }
+}

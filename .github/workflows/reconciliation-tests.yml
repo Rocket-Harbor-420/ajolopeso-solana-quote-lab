@@ -18,3 +18,12 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - run: node --test test/*.test.mjs
+  litesvm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts --prefix integration/litesvm
+      - run: node --test integration/litesvm/transfer.test.mjs
