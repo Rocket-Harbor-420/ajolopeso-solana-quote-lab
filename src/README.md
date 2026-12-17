@@ -63,3 +63,17 @@ goods or implement a production payment service.
 ```sh
 node --test test/*.test.mjs
 ```
+
+## Local Solana runtime integration test
+
+The optional LiteSVM test signs and executes a system transfer in a local
+Solana virtual machine, then checks the resulting receipt with the SDK.
+It uses virtual lamports and does not contact Devnet or Mainnet. GitHub Actions
+runs this test on Ubuntu with Node 24.
+
+```sh
+npm ci --ignore-scripts --prefix integration/litesvm
+node --test integration/litesvm/transfer.test.mjs
+```
+
+The LiteSVM native package requires a supported Linux or macOS architecture.
