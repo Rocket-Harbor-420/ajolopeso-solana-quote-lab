@@ -8,7 +8,7 @@ raw legacy and version-0 transaction messages. It never signs or broadcasts.
 
 ## Run the tests
 
-From the repository root, with Node.js 20 or later:
+From the repository root, with Node.js 22.13 or later:
 
 ```sh
 node --test test/reconcile.test.mjs
