@@ -54,3 +54,7 @@ The screenshots show a live quote, a Devnet request and a receipt lookup.
 ## Short explainer
 
 [Watch the 69-second slide overview](media/ajolopeso-solana-quote-lab-explainer-slides.mp4). For the live application flow, use the walkthrough linked at the top of this README.
+
+## Reconciliation SDK
+
+The standalone native SOL verifier, usage limits and tests are in [src/README.md](src/README.md). It never signs or broadcasts transactions.
