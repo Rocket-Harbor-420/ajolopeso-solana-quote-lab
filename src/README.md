@@ -47,3 +47,19 @@ fulfillment idempotent. A successful check alone does not prevent replay.
 The caller is responsible for cluster selection and RPC trust. The module does
 not support SPL tokens, inner instructions, refunds or production custody.
 The public quote lab remains a separate Devnet demonstration.
+
+## Merchant persistence example
+
+The examples use the built-in SQLite module in Node.js 22.13 or later.
+`examples/merchant-store.mjs` stores orders, prevents reuse of a signature,
+and creates one fulfillment outbox entry in the same transaction.
+`examples/reconcile-order.mjs` reads the stored order before querying the RPC
+and recording the verified result.
+
+The outbox is a durable handoff. A real fulfillment consumer must track
+delivery and make its external effects idempotent. The example does not send
+goods or implement a production payment service.
+
+```sh
+node --test test/*.test.mjs
+```
