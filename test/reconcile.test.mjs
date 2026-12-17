@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { decodeBase58, reconcileTransaction, fetchAndReconcile } from "../src/reconcile.mjs";
+import { MerchantStore } from "../examples/merchant-store.mjs";
+import { reconcileOrder } from "../examples/reconcile-order.mjs";
 
 const alphabet = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
 function encode(bytes) {
@@ -67,4 +69,16 @@ test("RPC requests finalized raw transactions and checks returned signature", as
   const other = encode(new Uint8Array(64).fill(9));
   assert.equal((await fetchAndReconcile("https://example.invalid", other, request, rpc)).reason, "signature_mismatch");
   await assert.rejects(fetchAndReconcile("https://example.invalid", signature, request, async () => ({ ok: false })), /rpc_http_error/);
+});
+
+test("stored order drives verification and repeated checks create one job", async () => {
+  const store = new MerchantStore(":memory:");
+  const rpc = async () => ({ ok: true, json: async () => ({ result: fixture() }) });
+  try {
+    store.createOrder({ id: "order", ...request });
+    assert.equal((await reconcileOrder(store, "missing", signature, "https://example.invalid", rpc)).reason, "unknown_order");
+    assert.equal((await reconcileOrder(store, "order", signature, "https://example.invalid", rpc)).status, "recorded");
+    assert.equal((await reconcileOrder(store, "order", signature, "https://example.invalid", rpc)).status, "already_recorded");
+    assert.equal(store.pendingFulfillment().length, 1);
+  } finally { store.close(); }
 });
